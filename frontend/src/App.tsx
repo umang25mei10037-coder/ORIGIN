@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import { Analytics } from '@vercel/analytics/react';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import AboutModal from './components/AboutModal';
@@ -125,6 +126,7 @@ function App() {
         <Footer onOpenAbout={() => setIsAboutOpen(true)} />
         <AboutModal isOpen={isAboutOpen} onClose={() => setIsAboutOpen(false)} />
         <FloatingCopilot />
+        <Analytics />
       </div>
     </BrowserRouter>
   );
